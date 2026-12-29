@@ -93,6 +93,7 @@
     <button id="dim" data-knight>Dim wings</button>
     <button id="shadows" class="on">Shadows</button>
     <button id="hud" class="on">Status line</button>
+    <button id="stats">Stats</button>
   </div>
   <div class="msg" id="modelMsg" hidden></div>
   <div class="hint">Drop a .glb / .obj / .stl / .json anywhere. Wheel: zoom. Drag: turn. Right-drag: move. Double-click: reset. H hide.</div>
@@ -116,7 +117,7 @@
   const frozenAt = Q.has('t') ? num('t', 0) : null;
   const S = {
     bloom: num('bloom', 0.42), charSize: num('char', 0.85), mode: Q.get('mode') || 'sway',
-    paused: false, hud: Q.get('hud') !== '0', rain: Q.get('rain') !== '0', gap: Q.get('gap') !== '0', wings: Math.max(0, Math.min(8, Math.round(num('wings', 8)))), light: num('light', 0), dim: Q.get('dim') === '1', shadows: Q.get('shadows') !== '0',
+    paused: false, hud: Q.get('hud') !== '0', stats: Q.get('stats') === '1', rain: Q.get('rain') !== '0', gap: Q.get('gap') !== '0', wings: Math.max(0, Math.min(8, Math.round(num('wings', 8)))), light: num('light', 0), dim: Q.get('dim') === '1', shadows: Q.get('shadows') !== '0',
     zoom: num('zoom', 1), panX: num('panx', 0), panY: num('pany', 0), yaw: num('yaw', 0), pitch: num('pitch', 0), seed: num('seed', 7),
   };
   if (Q.get('ui') === '0') {
@@ -266,7 +267,7 @@
   }
 
   function draw() {
-    scene.camMode = S.mode; scene.userYaw = S.yaw; scene.userPitch = S.pitch; scene.showHUD = S.hud; scene.showRain = S.rain; scene.showGap = S.gap; scene.wingLook = S.wings; scene.handWings = S.wings === 7; scene.lightTurn = S.light; scene.wingDim = S.dim ? 0.58 : 1; scene.showShadows = S.shadows;
+    scene.camMode = S.mode; scene.userYaw = S.yaw; scene.userPitch = S.pitch; scene.showHUD = S.hud; scene.showStats = S.stats; scene.showRain = S.rain; scene.showGap = S.gap; scene.wingLook = S.wings; scene.handWings = S.wings === 7; scene.lightTurn = S.light; scene.wingDim = S.dim ? 0.58 : 1; scene.showShadows = S.shadows;
     scene.zoom = S.zoom; scene.panX = S.panX; scene.panY = S.panY;
     if (C.mesh) { scene.standYaw = C.yaw; scene.standFloor = C.floor; scene.colorGain = C.gain; }
     if (waitingDefault) { scene.stand = '__loading__'; scene.standStage = true; scene.standFloor = C.floor; scene.standLabel = 'loading...'; }
@@ -307,6 +308,8 @@
   $('pause').onclick = () => setPause(!S.paused);
   $('hud').onclick = () => { S.hud = !S.hud; $('hud').classList.toggle('on', S.hud); };
   $('hud').classList.toggle('on', S.hud);
+  $('stats').onclick = () => { S.stats = !S.stats; $('stats').classList.toggle('on', S.stats); };
+  $('stats').classList.toggle('on', S.stats);
   $('shadows').onclick = () => { S.shadows = !S.shadows; $('shadows').classList.toggle('on', S.shadows); };
   $('shadows').classList.toggle('on', S.shadows);
   // ---- zoom and move. The grid of characters stays as it is, so coming closer shows more of the model.

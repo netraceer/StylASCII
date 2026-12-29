@@ -408,7 +408,7 @@
       this.camMode = 'sway';        // sway | orbit | still
       this.userYaw = 0; this.userPitch = 0;
       this.fold = 0.06; this.flapT = -1; this.nextFlap = this.rng.range(7, 11);
-      this.showHUD = true; this.showRain = true; this.showCreases = true;
+      this.showHUD = true; this.showStats = false; this.showRain = true; this.showCreases = true;
       // two ways to keep the shapes apart, each can be switched: a dark gap round whatever stands in front, and
       // the wings a tone darker than the armour
       this.showGap = false; this.wingDim = 1;
@@ -1841,8 +1841,9 @@
     _hud() {
       if (this.rows < 24 || this.cols < 70) return;
       const title = this.stand && this.standLabel ? this.standLabel.toUpperCase() : 'ASCII KNIGHT';
-      const text = title + '   chars ' + this.charCount + '   tris ' + this.tris +
-        (this.ms > 0 ? '   ' + this.ms.toFixed(1) + ' ms' : '') + (this.fps > 0 ? '   ' + Math.round(this.fps) + ' fps' : '');
+      const stats = this.showStats ? '   chars ' + this.charCount + '   tris ' + this.tris +
+        (this.ms > 0 ? '   ' + this.ms.toFixed(1) + ' ms' : '') + (this.fps > 0 ? '   ' + Math.round(this.fps) + ' fps' : '') : '';
+      const text = title + stats;
       const b = this.buf, row = 1;
       let col = 2;
       for (let q = 0; q < text.length && col < this.cols - 1; q++, col++) {
